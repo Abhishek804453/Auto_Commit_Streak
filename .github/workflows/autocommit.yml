@@ -1,0 +1,25 @@
+name: Auto Commit Streak
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # Roz subah 10:30 AM IST (5:00 UTC)
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set Git config
+        run: |
+          git config --global user.name "Abhishek Kumar"
+          git config --global user.email "tumhara-email@example.com"
+
+      - name: Run Auto Commit
+        run: |
+          echo "Auto commit on $(date)" >> log.txt
+          git add .
+          git commit -m "Auto commit on $(date)"
+          git push
